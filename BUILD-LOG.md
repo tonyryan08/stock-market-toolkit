@@ -401,6 +401,14 @@ Open items carried into Phase 3 (from the review's N11): EDGAR from Cloudflare's
 
 **Verified — hand (gates "done", for the tutor).**
 - [x] The independent review read; its findings decided — "implement all", 17 Nov 12:01
-- [ ] Migration 0015 applied to the remote D1; deployed
-- [ ] The six companies' accounts reset for refetch (`fundamentals_as_of` NULL); after the next small-cap visits, each books page shows the sentence (or none, where the sources now agree)
-- [ ] Committed and pushed as v1.2.1
+- [x] Migration 0015 applied to the remote D1; deployed — 17 Nov
+- [x] The six companies' accounts reset for refetch (both dates, the README's reset); refetched by the visits of 17, 18 and 19 Nov (the first after OI-117's fix); each stores the filing's figure, Alpha Vantage's kept only where they still differ — verified on the live D1 8 Dec
+- [x] Committed and pushed as v1.2.1 — `f657e0c`, 17 Nov 15:39, byte-identical to the sandbox
+
+## Health check · logged 8 Dec 2026 (record only)
+
+**Asked (the tutor, 8 Dec 17:40).** "Can you perform a health check? I also got an ominous notification from data providers about keys expiring." Read from two queries the tutor ran on the live D1 (drafted by Claude Opus 5.5).
+
+**Found.** The nightly job ran every night 17 Nov–7 Dec: six runs a night, the last at about 23:01 UTC, no `error`, `blocked`, `rate_limited` or `auth_failed` row — no key has failed. Seven runs on 17, 18 and 19 Nov (the small-cap visit), none since: the small-cap tier has not been refreshed since 19 Nov. OI-116 verified for all six companies (SMP and WMK refetched 18 and 19 Nov). The key notice could not be found again; the provider is unknown.
+
+**Recorded.** OI-116 done; OI-117 (the door stopped the visit 13–17 Nov; the service token and its renewal date); OI-118 (ODC's EPS, dual-class, not read from EDGAR); OI-119 (the key notice: each provider's dashboard to be read). The register: 119 items. No code, no deploy.
