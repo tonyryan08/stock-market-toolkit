@@ -249,6 +249,17 @@ the code got its scrubber, the record did not. Found by the Phase 2 independent 
 redacted the same day (v0.8.2). Rotation: 23 Oct 2026 — a new key under a different address,
 `wrangler secret put ALPHAVANTAGE_API_KEY` + `.dev.vars`; free keys have no revoke, the old one is simply no longer ours. Rule from here: any provider text pasted into a record is
 searched for the key string before it is saved, not after.
+K-4 22 Nov–8 Dec — a different cause from K-1…K-3: an expiry, not a leak. The Claude key created on
+23 Oct (the K-2 rotation) was given a 30-day expiry in the Console and lapsed on 22 Nov. The provider's
+notice reached the tutor's mail and was lost before it was read. Nothing showed it: the nightly receipts
+never call Claude, and no one used the tutor, the review or the explainer between 14 Nov and 8 Dec. Found
+by the 8 Dec health check (OI-119): the tutor answered "HTTP 401 authentication_error invalid x-api-key";
+the Console listed the key as expired; credit was not the cause ($14.98, auto-reload on). Replaced 8 Dec:
+a new key (`wrangler secret put ANTHROPIC_API_KEY` + `.dev.vars`). The first upload then failed with a bare
+"HTTP 400" (no explanation from the API); a fresh paste and a short wait cleared it — the cause of the 400
+is not known. Verified 8 Dec ~21:20: the tutor answered from six passages (claude-haiku-5-5, outcome ok).
+Rule from here: a key gets the longest expiry the Console offers, and any expiry date goes on the register
+the day the key is made (OI-120 asks for the receipt to test the key nightly).
 
 ---
 
